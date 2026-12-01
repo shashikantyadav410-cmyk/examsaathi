@@ -1,60 +1,75 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ExamSaathi – Mock Tests & Study Material</title>
+<title>ExamSaathi – Free Mock Tests for SSC, Railway, UP, CTET & Teaching Exams</title>
+<meta name="description" content="Free bilingual (Hindi/English) mock tests, daily quiz and study notes for SSC, Railway RRB, UP State exams, CTET and teaching exams.">
+<meta name="keywords" content="SSC mock test in Hindi, Railway mock test, UPSSSC PET, CTET mock test, UPTET, free mock test">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f5ef;--card:#fff;--tx:#1d2433;--mu:#5d6679;--ac:#e8590c;--ac2:#fff;--bd:#e3dfd3;--ok:#2b8a3e;--bad:#c92a2a;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--card:#1e2230;--tx:#eceff6;--mu:#9aa3b8;--ac:#ff8a4c;--ac2:#1a1206;--bd:#2d3347;--ok:#69db7c;--bad:#ff8787;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14171f;--card:#1e2230;--tx:#eceff6;--mu:#9aa3b8;--ac:#ff8a4c;--ac2:#1a1206;--bd:#2d3347;--ok:#69db7c;--bad:#ff8787;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f6fb;--card:#fff;--tx:#18202f;--mu:#5b6579;--ac:#1565d8;--ac2:#fff;--bd:#dde4ef;--ok:#1fa463;--bad:#d64545;--pu:#7c4dff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#1a2030;--tx:#e9eef8;--mu:#9aa6bd;--ac:#5b9bff;--ac2:#08142b;--bd:#2a3246;--ok:#4cd694;--bad:#ff7b7b;--pu:#a58bff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141c;--card:#1a2030;--tx:#e9eef8;--mu:#9aa6bd;--ac:#5b9bff;--ac2:#08142b;--bd:#2a3246;--ok:#4cd694;--bad:#ff7b7b;--pu:#a58bff;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Noto Sans Devanagari","Segoe UI",system-ui,sans-serif}
-.w{max-width:760px;margin:0 auto;padding:14px}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px}
-h1{font-size:1.35rem;margin:0}h1 span{color:var(--ac)}
-.sub{color:var(--mu);font-size:.85rem;margin:2px 0 0}
-.lang{display:flex;border:1px solid var(--bd);border-radius:99px;overflow:hidden;background:var(--card)}
-.lang button{border:0;background:none;color:var(--tx);padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
-.lang button.on{background:var(--ac);color:var(--ac2);font-weight:600}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px}
-.chip{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer}
-.chip.on{background:var(--ac);color:var(--ac2);border-color:var(--ac);font-weight:600}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}
-.tab{padding:10px;border:0;border-bottom:3px solid var(--bd);background:none;color:var(--mu);font:inherit;font-weight:600;cursor:pointer}
-.tab.on{color:var(--ac);border-color:var(--ac)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
-.card h3{margin:0 0 6px;font-size:1.05rem}.card p{margin:0;color:var(--mu)}
-.btn{display:inline-block;background:var(--ac);color:var(--ac2);border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;margin-top:10px}
-.btn.g{background:none;color:var(--tx);border:1px solid var(--bd)}
-.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+button{font:inherit;cursor:pointer;color:inherit}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd)}
+.in{max-width:820px;margin:0 auto;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.3rem;font-weight:800;border:0;background:none;padding:0}.logo span{color:var(--ac)}
+.lang{display:flex;border:1px solid var(--bd);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:none;padding:5px 12px;font-size:.85rem}.lang .on{background:var(--ac);color:var(--ac2);font-weight:700}
+.w{max-width:820px;margin:0 auto;padding:14px}
+.hero{background:linear-gradient(135deg,#1565d8,#0b3d91);color:#fff;border-radius:18px;padding:22px 18px}
+.hero h2{margin:0 0 6px;font-size:1.45rem;line-height:1.3}.hero p{margin:0 0 14px;opacity:.9}
+.hero .btn{background:#fff;color:#0b3d91;margin:0}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.feat div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;font-size:.88rem;font-weight:600}
+.st{margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ec{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.ei{font-size:1.8rem}.ec small{color:var(--mu);font-size:.8rem;line-height:1.3}.ec em{color:var(--ac);font-style:normal;font-size:.8rem;font-weight:700;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px}
+.card h3{margin:0 0 4px;font-size:1.05rem}.card p{margin:0;color:var(--mu);font-size:.9rem}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bst{color:var(--ok)!important;font-weight:700}
+.btn{background:var(--ac);color:var(--ac2);border:0;border-radius:10px;padding:10px 16px;font-weight:700;margin-top:8px}
+.btn.g{background:none;color:var(--tx);border:1px solid var(--bd)}.btn.p{background:var(--pu);color:#fff}
+.back{border:0;background:none;color:var(--ac);font-weight:700;padding:4px 0 10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:6px 0 12px}
+.tab{border:0;border-bottom:3px solid var(--bd);background:none;padding:10px;font-weight:700;color:var(--mu)}.tab.on{color:var(--ac);border-color:var(--ac)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.9rem}
+.tm{font-weight:800;color:var(--bad);font-size:1.05rem}
+.chip{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
 .opt.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac) inset}
 .opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
 .opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent)}
-.bar{display:flex;justify-content:space-between;color:var(--mu);font-size:.9rem;margin-bottom:8px}
-.timer{font-weight:700;color:var(--ac)}
-.score{font-size:2.4rem;font-weight:800;color:var(--ac);margin:0}
 .row{display:flex;gap:8px;flex-wrap:wrap}
-details{margin-top:8px}summary{cursor:pointer;font-weight:600}
-ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0}
-.ex{font-size:.9rem;color:var(--mu);margin-top:4px}
-footer{text-align:center;color:var(--mu);font-size:.8rem;padding:16px 0}
-</style></head><body><div class="w">
-<header><div><h1>Exam<span>Saathi</span></h1><p class="sub" id="sub"></p></div>
-<div class="lang"><button id="le" onclick="setL('en')">EN</button><button id="lh" onclick="setL('hi')">हिन्दी</button></div></header>
-<div class="chips" id="chips"></div>
-<div class="tabs"><button class="tab" id="t0" onclick="setTab(0)"></button><button class="tab" id="t1" onclick="setTab(1)"></button></div>
-<main id="main"></main>
-<footer id="foot"></footer></div>
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pb{width:38px;height:38px;border-radius:9px;border:1px solid var(--bd);background:var(--card);font-weight:700}
+.pb.n{background:color-mix(in srgb,var(--bad) 22%,transparent)}.pb.a{background:var(--ok);color:#fff;border-color:var(--ok)}.pb.m{background:var(--pu);color:#fff;border-color:var(--pu)}.pb.c{outline:3px solid var(--ac)}
+.lg{font-size:.78rem;color:var(--mu);margin-top:8px}
+.score{font-size:2.6rem;font-weight:800;color:var(--ac);margin:0;line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;text-align:center}
+.stats div{background:var(--bg);border-radius:10px;padding:8px 2px}.stats b{display:block;font-size:1.1rem}.stats small{color:var(--mu);font-size:.72rem}
+.sb{margin:8px 0}.sb div{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.sb i{display:block;height:100%;background:var(--ok)}
+details{margin-top:6px}summary{cursor:pointer;font-weight:700}ul{margin:6px 0 0;padding-left:20px}
+.ex{font-size:.9rem;color:var(--mu);margin-top:6px}
+footer{text-align:center;color:var(--mu);font-size:.78rem;padding:18px 14px}
+</style></head><body>
+<div class="top"><div class="in"><button class="logo" onclick="go('home')">Exam<span>Saathi</span></button>
+<div class="lang"><button id="le" onclick="setL(0)">EN</button><button id="lh" onclick="setL(1)">हिन्दी</button></div></div></div>
+<div class="w"><main id="m"></main></div><footer id="ft"></footer>
 <script>
-const UI={
-sub:["One-day exam prep: SSC · Railway · UP · CTET · Teaching","एक-दिवसीय परीक्षा तैयारी: SSC · रेलवे · UP · CTET · शिक्षक"],
-mock:["Mock Tests","मॉक टेस्ट"],study:["Study Material","अध्ययन सामग्री"],
-start:["Start Test","टेस्ट शुरू करें"],qs:["questions","प्रश्न"],min:["min","मिनट"],
-next:["Next","अगला"],prev:["Previous","पिछला"],submit:["Submit","जमा करें"],
-score:["Your score","आपका स्कोर"],right:["Correct","सही"],wrong:["Wrong","गलत"],skip:["Skipped","छोड़े गए"],
-neg:["+2 per correct, −0.5 per wrong","सही +2, गलत −0.5"],retry:["Retake","दोबारा दें"],
-back:["Back","वापस"],review:["Review & explanations","समीक्षा और व्याख्या"],ans:["Answer","उत्तर"],
-time:["Time","समय"],foot:["Sample content for practice. Verify with official syllabus.","अभ्यास हेतु नमूना सामग्री। आधिकारिक पाठ्यक्रम से मिलान करें।"],
-dm:["Free: more tests coming soon","निःशुल्क: जल्द ही और टेस्ट"]};
+const U={
+h:["Crack your exam with free mock tests","फ्री मॉक टेस्ट से परीक्षा की तैयारी करें"],
+hp:["SSC · Railway · UP State · CTET · Teaching — in Hindi & English","SSC · रेलवे · UP राज्य · CTET · शिक्षक — हिंदी व अंग्रेज़ी में"],
+go:["Start Free Test","फ्री टेस्ट शुरू करें"],f1:["🆓 100% Free","🆓 पूरी तरह फ्री"],f2:["🌐 Hindi + English","🌐 हिंदी + अंग्रेज़ी"],f3:["⏱️ Timed Tests","⏱️ समयबद्ध टेस्ट"],f4:["💡 Detailed Solutions","💡 विस्तृत हल"],
+ex:["Choose your exam","अपनी परीक्षा चुनें"],tt:["tests","टेस्ट"],tests:["Mock Tests","मॉक टेस्ट"],notes:["Study Notes","अध्ययन नोट्स"],
+qs:["Qs","प्रश्न"],min:["min","मिनट"],mk:["marks","अंक"],start:["Start","शुरू करें"],best:["Best score","सर्वश्रेष्ठ स्कोर"],
+back:["← Back","← वापस"],next:["Save & Next","सेव व अगला"],mark:["Mark & Next","मार्क व अगला"],clr:["Clear","हटाएँ"],prev:["Previous","पिछला"],
+sub:["Submit Test","टेस्ट जमा करें"],pal:["Question Palette","प्रश्न पैलेट"],lg:["🟩 Answered · 🟪 Marked · 🟥 Not answered · ⬜ Not visited","🟩 उत्तर दिया · 🟪 मार्क · 🟥 उत्तर नहीं · ⬜ नहीं देखा"],
+sc:["Your score","आपका स्कोर"],acc:["Accuracy","सटीकता"],cor:["Correct","सही"],wr:["Wrong","गलत"],sk:["Skipped","छोड़े"],tk:["Time","समय"],
+sa:["Subject-wise performance","विषयवार प्रदर्शन"],rv:["Solutions","हल"],re:["Retake","दोबारा दें"],neg:["+2 correct, −0.5 wrong","सही +2, गलत −0.5"],
+ft:["Practice content. Please verify with the official syllabus. © ExamSaathi","अभ्यास सामग्री। कृपया आधिकारिक पाठ्यक्रम से मिलान करें। © ExamSaathi"]};
 const E=[
 {id:"ssc",i:"📘",n:["SSC","SSC"],d:["CGL · CHSL · MTS · GD","CGL · CHSL · MTS · GD"],
 notes:[[["Polity: Key Facts","राजव्यवस्था: मुख्य तथ्य"],[["Constitution came into force: 26 Jan 1950","संविधान लागू: 26 जनवरी 1950"],["Fundamental Rights: Articles 12–35","मौलिक अधिकार: अनुच्छेद 12–35"],["President’s term: 5 years","राष्ट्रपति का कार्यकाल: 5 वर्ष"]]],
@@ -94,30 +109,57 @@ qs:[{q:["NEP 2020 school structure:","NEP 2020 की विद्यालय �
 {q:["Formative assessment is done:","रचनात्मक मूल्यांकन कब होता है?"],o:[["At year end","वर्ष के अंत में"],["During learning","सीखने के दौरान"],["Before admission","प्रवेश से पहले"],["Only in exams","केवल परीक्षा में"]],a:1,e:["It gives ongoing feedback.","यह निरंतर फीडबैक देता है।"]},
 {q:["Kohlberg’s theory is about:","कोहलबर्ग का सिद्धांत किससे संबंधित है?"],o:[["Moral development","नैतिक विकास"],["Language","भाषा"],["Intelligence","बुद्धि"],["Personality","व्यक्तित्व"]],a:0,e:["Three levels, six stages of moral reasoning.","नैतिक चिंतन के तीन स्तर, छह अवस्थाएँ।"]}]}
 ];
-let L=0,tab=0,ex=E[0],Q=null,tm=null;
-const T=p=>Array.isArray(p)?p[L]:p,u=k=>UI[k][L],$=i=>document.getElementById(i);
-function setL(l){L=l==="hi"?1:0;document.documentElement.lang=l;render()}
-function setTab(t){tab=t;Q=null;clearInterval(tm);render()}
-function pick(id){ex=E.find(e=>e.id===id);Q=null;clearInterval(tm);render()}
-function render(){
-$("sub").textContent=u("sub");$("foot").textContent=u("foot");
-$("le").className=L?"":"on";$("lh").className=L?"on":"";
-$("t0").textContent=u("mock");$("t1").textContent=u("study");
-$("t0").className="tab"+(tab?"":" on");$("t1").className="tab"+(tab?" on":"");
-$("chips").innerHTML=E.map(e=>`<button class="chip${e===ex?" on":""}" onclick="pick('${e.id}')">${e.i} ${T(e.n)}</button>`).join("");
-$("main").innerHTML=tab?study():Q?(Q.done?result():quiz()):home();
-}
-function home(){const n=ex.qs.length;return`<div class="card"><h3>${ex.i} ${T(ex.n)} – ${u("mock")}</h3><p>${T(ex.d)}</p><p class="ex">${n} ${u("qs")} · ${Math.ceil(n*1.5)} ${u("min")} · ${u("neg")}</p><button class="btn" onclick="begin()">${u("start")}</button></div><div class="card"><p>${u("dm")}</p></div>`}
-function study(){return ex.notes.map(([t,b])=>`<details class="card" open><summary>${T(t)}</summary><ul>${b.map(x=>`<li>${T(x)}</li>`).join("")}</ul></details>`).join("")}
-function begin(){Q={i:0,a:ex.qs.map(()=>-1),end:Date.now()+ex.qs.length*90000,done:false};clearInterval(tm);tm=setInterval(tick,1000);render()}
-function tick(){const r=Q.end-Date.now();if(r<=0){finish();return}const s=$("tm");if(s)s.textContent=fmt(r)}
-const fmt=r=>{const s=Math.ceil(r/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
-function quiz(){const q=ex.qs[Q.i],last=Q.i===ex.qs.length-1;
-return`<div class="bar"><span>${Q.i+1}/${ex.qs.length}</span><span>${u("time")}: <span class="timer" id="tm">${fmt(Q.end-Date.now())}</span></span></div><div class="card"><h3>${T(q.q)}</h3>${q.o.map((o,k)=>`<button class="opt${Q.a[Q.i]===k?" sel":""}" onclick="Q.a[Q.i]=${k};render()">${"ABCD"[k]}. ${T(o)}</button>`).join("")}<div class="row">${Q.i?`<button class="btn g" onclick="Q.i--;render()">${u("prev")}</button>`:""}${last?`<button class="btn" onclick="finish()">${u("submit")}</button>`:`<button class="btn" onclick="Q.i++;render()">${u("next")}</button>`}</div></div>`}
-function finish(){clearInterval(tm);Q.done=true;render()}
-function result(){let c=0,w=0,s=0;ex.qs.forEach((q,i)=>{if(Q.a[i]<0)s++;else if(Q.a[i]===q.a)c++;else w++});
-const sc=(c*2-w*.5).toFixed(1).replace(/\.0$/,"");
-return`<div class="card"><p>${u("score")}</p><p class="score">${sc} / ${ex.qs.length*2}</p><p class="ex">✅ ${u("right")}: ${c} · ❌ ${u("wrong")}: ${w} · ⏭ ${u("skip")}: ${s}</p><div class="row"><button class="btn" onclick="begin()">${u("retry")}</button><button class="btn g" onclick="Q=null;render()">${u("back")}</button></div></div><h3>${u("review")}</h3>`+
-ex.qs.map((q,i)=>`<div class="card"><h3>${i+1}. ${T(q.q)}</h3>${q.o.map((o,k)=>`<div class="opt ${k===q.a?"ok":Q.a[i]===k?"bad":""}">${"ABCD"[k]}. ${T(o)}</div>`).join("")}<p class="ex">💡 ${T(q.e)}</p></div>`).join("")}
+const S={g:["GK","सामान्य ज्ञान"],m:["Maths","गणित"],e:["English","अंग्रेज़ी"],r:["Reasoning","रीजनिंग"],s:["Science","विज्ञान"],c:["Child Development","बाल विकास"],t:["Teaching","शिक्षण"],u:["UP GK","यूपी जीके"]};
+const TAG={ssc:"gmer",rrb:"gmss",up:"uuuu",ctet:"cccc",tch:"tttt"};
+E.forEach(e=>e.qs.forEach((q,i)=>q.s=TAG[e.id][i]));
+const d0=new Date(),seed=d0.getFullYear()*10000+d0.getMonth()*100+d0.getDate();
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(seed),pk=a=>a[Math.floor(R()*a.length)],shuf=(a,r)=>a.map(x=>[r(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const X=(s,a,b,o,p,k,x,y)=>({s,q:[a,b],o:o.map((v,i)=>[v,p[i]]),a:k,e:[x,y]});
+function gen(n){const out=[];for(let i=0;i<n;i++){const t=i%3;let c,qe,qh,ex,pre="";
+if(t==0){const p=pk([10,15,20,25,30,40]),N=20*(2+Math.floor(R()*14));c=N*p/100;qe=`What is ${p}% of ${N}?`;qh=`${N} का ${p}% कितना है?`;ex=`${N} × ${p}/100 = ${c}`}
+else if(t==1){const v=18*(2+Math.floor(R()*5));c=v*5/18;qe=`A train runs at ${v} km/h. Its speed in m/s is:`;qh=`ट्रेन ${v} किमी/घं से चलती है। मी/से में चाल:`;ex=`${v} × 5/18 = ${c}`}
+else{const P=1000*(1+Math.floor(R()*9)),r=pk([5,8,10]),T=pk([2,3,4]);c=P*r*T/100;pre="₹";qe=`Simple interest on ₹${P} at ${r}% p.a. for ${T} years:`;qh=`₹${P} पर ${r}% वार्षिक दर से ${T} वर्ष का साधारण ब्याज:`;ex=`SI = P×R×T/100 = ${P}×${r}×${T}/100 = ₹${c}`}
+const st=Math.max(1,Math.round(c/10)),op=shuf([c,c+st,Math.max(1,c-st),c+2*st],R);
+out.push({s:"m",q:[qe,qh],o:op.map(v=>pre+v),a:op.indexOf(c),e:[ex,ex]})}return out}
+E[0].qs.push(...gen(4));E[1].qs.push(...gen(4));
+E[2].qs.push(X("u","UP has how many Lok Sabha seats?","उत्तर प्रदेश में लोकसभा की कितनी सीटें हैं?",["60","75","80","85"],["60","75","80","85"],2,"UP sends 80 members to the Lok Sabha.","यूपी से लोकसभा में 80 सदस्य चुने जाते हैं।"),X("u","Taj Mahal is located in:","ताजमहल कहाँ स्थित है?",["Agra","Lucknow","Mathura","Jhansi"],["आगरा","लखनऊ","मथुरा","झाँसी"],0,"Built by Shah Jahan on the Yamuna bank.","शाहजहाँ ने यमुना किनारे बनवाया।"));
+E[3].qs.push(X("c","Trial-and-error learning was proposed by:","प्रयास-त्रुटि अधिगम किसने दिया?",["Thorndike","Pavlov","Skinner","Piaget"],["थॉर्नडाइक","पावलोव","स्किनर","पियाजे"],0,"Thorndike’s law of effect.","थॉर्नडाइक का प्रभाव का नियम।"),X("c","Development is influenced by:","विकास किससे प्रभावित होता है?",["Only heredity","Only environment","Both heredity & environment","Neither"],["केवल आनुवंशिकता","केवल पर्यावरण","आनुवंशिकता व पर्यावरण दोनों","कोई नहीं"],2,"Both interact throughout development.","दोनों मिलकर विकास को प्रभावित करते हैं।"));
+E[4].qs.push(X("t","Teachers’ Day is celebrated on:","शिक्षक दिवस कब मनाया जाता है?",["5 September","14 November","2 October","26 January"],["5 सितंबर","14 नवंबर","2 अक्टूबर","26 जनवरी"],0,"Birth anniversary of Dr S. Radhakrishnan.","डॉ. एस. राधाकृष्णन का जन्मदिन।"),X("t","NEP 2020 prefers early instruction in:","NEP 2020 में प्रारंभिक शिक्षा किसमें बेहतर मानी गई?",["Mother tongue","Only English","Only Sanskrit","Foreign language"],["मातृभाषा","केवल अंग्रेज़ी","केवल संस्कृत","विदेशी भाषा"],0,"Home language/mother tongue till at least Grade 5.","कम से कम कक्षा 5 तक मातृभाषा।"));
+let L=0,V="home",ex=null,tab=0,Q=null,tm=null;
+const T=p=>Array.isArray(p)?p[L]:p,u=k=>U[k][L],$=i=>document.getElementById(i);
+const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function tests(e){if(e.T)return e.T;const subs=[...new Set(e.qs.map(x=>x.s))],tl=[{id:"full",t:["Full Mock Test","फुल मॉक टेस्ट"],qs:e.qs}];
+if(subs.length>1)subs.forEach(s=>{const f=e.qs.filter(x=>x.s===s);if(f.length>1)tl.push({id:"s"+s,t:[S[s][0]+" Test",S[s][1]+" टेस्ट"],qs:f})});
+tl.push({id:"daily",t:["Daily Quiz (changes daily)","डेली क्विज़ (रोज़ बदलता है)"],qs:shuf(e.qs,rng(seed)).slice(0,5)});return e.T=tl}
+function go(v){V=v;Q=null;clearInterval(tm);render(1)}
+function openEx(id){ex=E.find(e=>e.id===id);tab=0;go("exam")}
+function setL(l){L=l;document.documentElement.lang=l?"hi":"en";render()}
+function begin(i){const t=tests(ex)[i],n=t.qs.length;Q={ti:i,t,i:0,a:Array(n).fill(-1),m:Array(n).fill(false),v:Array(n).fill(false),st:Date.now(),end:Date.now()+n*60000,done:false};Q.v[0]=true;V="test";clearInterval(tm);tm=setInterval(()=>{const r=Q.end-Date.now();if(r<=0)finish();else{const s=$("tm");if(s)s.textContent=fmt(r)}},1000);render(1)}
+const fmt=r=>{const s=Math.ceil(r/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function jump(i){Q.i=i;Q.v[i]=true;render()}
+function nx(m){if(m)Q.m[Q.i]=true;if(Q.i<Q.t.qs.length-1)jump(Q.i+1);else render()}
+function finish(){clearInterval(tm);Q.done=true;Q.time=Date.now()-Q.st;V="res";render(1)}
+function home(){return`<section class="hero"><h2>${u("h")}</h2><p>${u("hp")}</p><button class="btn" onclick="openEx('ssc')">${u("go")}</button></section>
+<div class="feat">${["f1","f2","f3","f4"].map(k=>`<div>${u(k)}</div>`).join("")}</div><h3 class="st">${u("ex")}</h3>
+<div class="grid">${E.map(e=>`<button class="ec" onclick="openEx('${e.id}')"><span class="ei">${e.i}</span><b>${T(e.n)}</b><small>${T(e.d)}</small><em>${tests(e).length} ${u("tt")}</em></button>`).join("")}</div>`}
+function examV(){const tl=tests(ex);return`<button class="back" onclick="go('home')">${u("back")}</button><h2 style="margin:0">${ex.i} ${T(ex.n)}</h2><p class="ex" style="margin:0 0 6px">${T(ex.d)} · ${u("neg")}</p>
+<div class="tabs"><button class="tab${tab?"":" on"}" onclick="tab=0;render()">${u("tests")}</button><button class="tab${tab?" on":""}" onclick="tab=1;render()">${u("notes")}</button></div>`+
+(tab?ex.notes.map(([t,b])=>`<details class="card" open><summary>${T(t)}</summary><ul>${b.map(x=>`<li>${T(x)}</li>`).join("")}</ul></details>`).join(""):
+tl.map((t,i)=>{const n=t.qs.length,b=ls.g("es-"+ex.id+"-"+t.id);return`<div class="card trow"><div><h3>${T(t.t)}</h3><p>${n} ${u("qs")} · ${n} ${u("min")} · ${n*2} ${u("mk")}</p>${b?`<p class="bst">🏆 ${u("best")}: ${b}</p>`:""}</div><button class="btn" onclick="begin(${i})">${u("start")}</button></div>`}).join(""))}
+function quiz(){const qs=Q.t.qs,q=qs[Q.i],last=Q.i==qs.length-1;
+return`<div class="bar"><span><b>${T(Q.t.t)}</b></span><span class="tm" id="tm">${fmt(Q.end-Date.now())}</span></div>
+<div class="card"><div class="bar"><span>Q ${Q.i+1}/${qs.length}</span><span class="chip">${T(S[q.s])}</span></div><h3>${T(q.q)}</h3>
+${q.o.map((o,k)=>`<button class="opt${Q.a[Q.i]==k?" sel":""}" onclick="Q.a[Q.i]=${k};render()">${"ABCD"[k]}. ${T(o)}</button>`).join("")}
+<div class="row">${Q.i?`<button class="btn g" onclick="jump(Q.i-1)">${u("prev")}</button>`:""}<button class="btn p" onclick="nx(1)">${u("mark")}</button><button class="btn g" onclick="Q.a[Q.i]=-1;render()">${u("clr")}</button><button class="btn" onclick="${last?"finish()":"nx()"}">${last?u("sub"):u("next")}</button></div></div>
+<div class="card"><h3>${u("pal")}</h3><div class="pal">${qs.map((_,i)=>`<button class="pb ${Q.m[i]?"m":Q.a[i]>=0?"a":Q.v[i]?"n":""}${i==Q.i?" c":""}" onclick="jump(${i})">${i+1}</button>`).join("")}</div><p class="lg">${u("lg")}</p><button class="btn g" onclick="finish()">${u("sub")}</button></div>`}
+function res(){const qs=Q.t.qs;let c=0,w=0,sk=0;const by={};qs.forEach((q,i)=>{const b=by[q.s]=by[q.s]||[0,0];b[1]++;if(Q.a[i]<0)sk++;else if(Q.a[i]==q.a){c++;b[0]++}else w++});
+const sc=c*2-w*.5,acc=c+w?Math.round(c/(c+w)*100):0,k="es-"+ex.id+"-"+Q.t.id,old=parseFloat(ls.g(k));if(!(old>=sc))ls.s(k,sc);Q.t.best=1;
+return`<div class="card"><p>${u("sc")}</p><p class="score">${sc} / ${qs.length*2}</p><div class="stats"><div><b>${acc}%</b><small>${u("acc")}</small></div><div><b>${c}</b><small>${u("cor")}</small></div><div><b>${w}</b><small>${u("wr")}</small></div><div><b>${Math.round(Q.time/60000*10)/10}m</b><small>${u("tk")}</small></div></div>
+<div class="row"><button class="btn" onclick="begin(${Q.ti})">${u("re")}</button><button class="btn g" onclick="go('exam')">${u("back")}</button></div></div>
+<div class="card"><h3>${u("sa")}</h3>${Object.keys(by).map(s=>`<div class="sb"><small>${T(S[s])} — ${by[s][0]}/${by[s][1]}</small><div><i style="width:${by[s][0]/by[s][1]*100}%"></i></div></div>`).join("")}</div>
+<h3>${u("rv")}</h3>`+qs.map((q,i)=>`<div class="card"><h3>${i+1}. ${T(q.q)}</h3>${q.o.map((o,j)=>`<div class="opt ${j==q.a?"ok":Q.a[i]==j?"bad":""}">${"ABCD"[j]}. ${T(o)}</div>`).join("")}<p class="ex">💡 ${T(q.e)}</p></div>`).join("")}
+function render(top){$("le").className=L?"":"on";$("lh").className=L?"on":"";$("ft").textContent=u("ft");
+$("m").innerHTML=V=="home"?home():V=="exam"?examV():V=="test"?quiz():res();if(top)scrollTo(0,0)}
 render();
 </script></body></html>
