@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ExamSaathi – Mock Tests & Study Material</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f5ef;--card:#fff;--tx:#1d2433;--mu:#5d6679;--ac:#e8590c;--ac2:#fff;--bd:#e3dfd3;--ok:#2b8a3e;--bad:#c92a2a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--card:#1e2230;--tx:#eceff6;--mu:#9aa3b8;--ac:#ff8a4c;--ac2:#1a1206;--bd:#2d3347;--ok:#69db7c;--bad:#ff8787;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171f;--card:#1e2230;--tx:#eceff6;--mu:#9aa3b8;--ac:#ff8a4c;--ac2:#1a1206;--bd:#2d3347;--ok:#69db7c;--bad:#ff8787;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Noto Sans Devanagari","Segoe UI",system-ui,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:1.35rem;margin:0}h1 span{color:var(--ac)}
+.sub{color:var(--mu);font-size:.85rem;margin:2px 0 0}
+.lang{display:flex;border:1px solid var(--bd);border-radius:99px;overflow:hidden;background:var(--card)}
+.lang button{border:0;background:none;color:var(--tx);padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.lang button.on{background:var(--ac);color:var(--ac2);font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px}
+.chip{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--ac2);border-color:var(--ac);font-weight:600}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}
+.tab{padding:10px;border:0;border-bottom:3px solid var(--bd);background:none;color:var(--mu);font:inherit;font-weight:600;cursor:pointer}
+.tab.on{color:var(--ac);border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:1.05rem}.card p{margin:0;color:var(--mu)}
+.btn{display:inline-block;background:var(--ac);color:var(--ac2);border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;margin-top:10px}
+.btn.g{background:none;color:var(--tx);border:1px solid var(--bd)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.opt.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac) inset}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent)}
+.bar{display:flex;justify-content:space-between;color:var(--mu);font-size:.9rem;margin-bottom:8px}
+.timer{font-weight:700;color:var(--ac)}
+.score{font-size:2.4rem;font-weight:800;color:var(--ac);margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600}
+ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0}
+.ex{font-size:.9rem;color:var(--mu);margin-top:4px}
+footer{text-align:center;color:var(--mu);font-size:.8rem;padding:16px 0}
+</style></head><body><div class="w">
+<header><div><h1>Exam<span>Saathi</span></h1><p class="sub" id="sub"></p></div>
+<div class="lang"><button id="le" onclick="setL('en')">EN</button><button id="lh" onclick="setL('hi')">हिन्दी</button></div></header>
+<div class="chips" id="chips"></div>
+<div class="tabs"><button class="tab" id="t0" onclick="setTab(0)"></button><button class="tab" id="t1" onclick="setTab(1)"></button></div>
+<main id="main"></main>
+<footer id="foot"></footer></div>
+<script>
+const UI={
+sub:["One-day exam prep: SSC · Railway · UP · CTET · Teaching","एक-दिवसीय परीक्षा तैयारी: SSC · रेलवे · UP · CTET · शिक्षक"],
+mock:["Mock Tests","मॉक टेस्ट"],study:["Study Material","अध्ययन सामग्री"],
+start:["Start Test","टेस्ट शुरू करें"],qs:["questions","प्रश्न"],min:["min","मिनट"],
+next:["Next","अगला"],prev:["Previous","पिछला"],submit:["Submit","जमा करें"],
+score:["Your score","आपका स्कोर"],right:["Correct","सही"],wrong:["Wrong","गलत"],skip:["Skipped","छोड़े गए"],
+neg:["+2 per correct, −0.5 per wrong","सही +2, गलत −0.5"],retry:["Retake","दोबारा दें"],
+back:["Back","वापस"],review:["Review & explanations","समीक्षा और व्याख्या"],ans:["Answer","उत्तर"],
+time:["Time","समय"],foot:["Sample content for practice. Verify with official syllabus.","अभ्यास हेतु नमूना सामग्री। आधिकारिक पाठ्यक्रम से मिलान करें।"],
+dm:["Free: more tests coming soon","निःशुल्क: जल्द ही और टेस्ट"]};
+const E=[
+{id:"ssc",i:"📘",n:["SSC","SSC"],d:["CGL · CHSL · MTS · GD","CGL · CHSL · MTS · GD"],
+notes:[[["Polity: Key Facts","राजव्यवस्था: मुख्य तथ्य"],[["Constitution came into force: 26 Jan 1950","संविधान लागू: 26 जनवरी 1950"],["Fundamental Rights: Articles 12–35","मौलिक अधिकार: अनुच्छेद 12–35"],["President’s term: 5 years","राष्ट्रपति का कार्यकाल: 5 वर्ष"]]],
+[["Maths Shortcuts","गणित शॉर्टकट"],[["x% of y = y% of x","x% of y = y% of x"],["Speed (km/h) × 5/18 = m/s","गति (किमी/घं) × 5/18 = मी/से"],["Simple Interest = P×R×T/100","साधारण ब्याज = P×R×T/100"]]],
+[["English: Tips","अंग्रेज़ी: सुझाव"],[["Learn 10 one-word substitutions daily","रोज़ 10 One-word substitutions याद करें"],["Practise error spotting: subject–verb agreement","Error spotting में subject–verb agreement पढ़ें"]]]],
+qs:[{q:["Who was the first Governor-General of independent India?","स्वतंत्र भारत के पहले गवर्नर-जनरल कौन थे?"],o:[["C. Rajagopalachari","सी. राजगोपालाचारी"],["Lord Mountbatten","लॉर्ड माउंटबेटन"],["Lord Canning","लॉर्ड कैनिंग"],["Warren Hastings","वॉरेन हेस्टिंग्स"]],a:1,e:["Mountbatten served from Aug 1947 to June 1948.","माउंटबेटन अगस्त 1947 से जून 1948 तक रहे।"]},
+{q:["What is 15% of 240?","240 का 15% कितना है?"],o:["30","36","40","32"],a:1,e:["240 × 15/100 = 36","240 × 15/100 = 36"]},
+{q:["Synonym of ‘Abundant’:","‘Abundant’ का पर्यायवाची:"],o:["Scarce","Plentiful","Rare","Meagre"],a:1,e:["Abundant = existing in large quantities = Plentiful.","Abundant = प्रचुर = Plentiful।"]},
+{q:["Find next: 2, 6, 12, 20, 30, ?","अगली संख्या: 2, 6, 12, 20, 30, ?"],o:["40","42","44","36"],a:1,e:["Differences 4,6,8,10,12 → 30+12 = 42","अंतर 4,6,8,10,12 → 30+12 = 42"]}]},
+{id:"rrb",i:"🚆",n:["Railway","रेलवे"],d:["RRB NTPC · Group D · ALP","RRB NTPC · ग्रुप D · ALP"],
+notes:[[["General Science","सामान्य विज्ञान"],[["SI unit of force: Newton","बल की SI इकाई: न्यूटन"],["Nitrogen ≈ 78% of air","वायु में नाइट्रोजन ≈ 78%"],["Vitamin C deficiency: Scurvy","विटामिन C की कमी: स्कर्वी"]]],
+[["Railway GK","रेलवे सामान्य ज्ञान"],[["First train: Bombay–Thane, 1853","पहली ट्रेन: बंबई–थाणे, 1853"],["Railway Board HQ: New Delhi","रेलवे बोर्ड मुख्यालय: नई दिल्ली"]]],
+[["Maths","गणित"],[["72 km/h = 20 m/s","72 किमी/घं = 20 मी/से"],["Time = Distance ÷ Speed","समय = दूरी ÷ चाल"]]]],
+qs:[{q:["The first passenger train in India ran between:","भारत में पहली यात्री ट्रेन किसके बीच चली?"],o:[["Bombay–Thane","बंबई–थाणे"],["Delhi–Agra","दिल्ली–आगरा"],["Howrah–Hooghly","हावड़ा–हुगली"],["Madras–Arakkonam","मद्रास–अराकोणम"]],a:0,e:["On 16 April 1853, covering about 34 km.","16 अप्रैल 1853 को, लगभग 34 किमी।"]},
+{q:["72 km/h in m/s is:","72 किमी/घं मी/से में:"],o:["15","20","25","18"],a:1,e:["72 × 5/18 = 20","72 × 5/18 = 20"]},
+{q:["SI unit of force is:","बल की SI इकाई है:"],o:[["Joule","जूल"],["Newton","न्यूटन"],["Pascal","पास्कल"],["Watt","वाट"]],a:1,e:["Force = mass × acceleration, measured in newtons.","बल = द्रव्यमान × त्वरण, इकाई न्यूटन।"]},
+{q:["Most abundant gas in the atmosphere:","वायुमंडल में सबसे अधिक गैस:"],o:[["Oxygen","ऑक्सीजन"],["Nitrogen","नाइट्रोजन"],["Argon","आर्गन"],["CO₂","CO₂"]],a:1,e:["Nitrogen is about 78%.","नाइट्रोजन लगभग 78% है।"]}]},
+{id:"up",i:"🏛️",n:["UP State","यूपी राज्य"],d:["UPSSSC PET · UP Police · Lekhpal","UPSSSC PET · UP पुलिस · लेखपाल"],
+notes:[[["UP at a Glance","यूपी एक नज़र में"],[["Capital: Lucknow","राजधानी: लखनऊ"],["High Court: Prayagraj","उच्च न्यायालय: प्रयागराज"],["Largest district by area: Lakhimpur Kheri","क्षेत्रफल में सबसे बड़ा जिला: लखीमपुर खीरी"]]],
+[["Rivers","नदियाँ"],[["Ganga, Yamuna, Ghaghra, Gomti","गंगा, यमुना, घाघरा, गोमती"],["Triveni Sangam: Prayagraj","त्रिवेणी संगम: प्रयागराज"]]]],
+qs:[{q:["Capital of Uttar Pradesh:","उत्तर प्रदेश की राजधानी:"],o:[["Lucknow","लखनऊ"],["Kanpur","कानपुर"],["Prayagraj","प्रयागराज"],["Varanasi","वाराणसी"]],a:0,e:["Lucknow is the state capital.","लखनऊ राज्य की राजधानी है।"]},
+{q:["The third (mythical) river at Prayagraj’s Sangam:","प्रयागराज संगम की तीसरी (पौराणिक) नदी:"],o:[["Saraswati","सरस्वती"],["Narmada","नर्मदा"],["Gomti","गोमती"],["Sarayu","सरयू"]],a:0,e:["Ganga, Yamuna and Saraswati.","गंगा, यमुना और सरस्वती।"]},
+{q:["Largest district of UP by area:","क्षेत्रफल में यूपी का सबसे बड़ा जिला:"],o:[["Lakhimpur Kheri","लखीमपुर खीरी"],["Sonbhadra","सोनभद्र"],["Hardoi","हरदोई"],["Bahraich","बहराइच"]],a:0,e:["Lakhimpur Kheri is the largest.","लखीमपुर खीरी सबसे बड़ा है।"]},
+{q:["Seat of the High Court of UP:","यूपी उच्च न्यायालय का मुख्य स्थान:"],o:[["Prayagraj","प्रयागराज"],["Lucknow","लखनऊ"],["Agra","आगरा"],["Meerut","मेरठ"]],a:0,e:["Principal seat at Prayagraj; a bench at Lucknow.","मुख्य पीठ प्रयागराज; लखनऊ में खंडपीठ।"]}]},
+{id:"ctet",i:"🎓",n:["CTET","CTET"],d:["Paper 1 & 2 · Child Development","पेपर 1 व 2 · बाल विकास"],
+notes:[[["Child Development","बाल विकास"],[["Piaget: sensorimotor, preoperational, concrete, formal","पियाजे: संवेदी-गामक, पूर्व-संक्रियात्मक, मूर्त, औपचारिक"],["Vygotsky: Zone of Proximal Development","वाइगोत्स्की: निकटवर्ती विकास क्षेत्र"]]],
+[["RTE Act 2009","शिक्षा का अधिकार 2009"],[["Free & compulsory education, age 6–14","निःशुल्क व अनिवार्य शिक्षा, 6–14 वर्ष"],["No detention till class 8 (as per Act)","कक्षा 8 तक रोक नहीं (अधिनियम अनुसार)"]]]],
+qs:[{q:["Who gave the theory of cognitive development?","संज्ञानात्मक विकास का सिद्धांत किसने दिया?"],o:[["Piaget","पियाजे"],["Skinner","स्किनर"],["Pavlov","पावलोव"],["Freud","फ्रायड"]],a:0,e:["Jean Piaget proposed four stages.","ज़्यां पियाजे ने चार अवस्थाएँ बताईं।"]},
+{q:["‘Zone of Proximal Development’ is associated with:","‘निकटवर्ती विकास क्षेत्र’ किससे संबंधित है?"],o:[["Vygotsky","वाइगोत्स्की"],["Bruner","ब्रूनर"],["Kohlberg","कोहलबर्ग"],["Thorndike","थॉर्नडाइक"]],a:0,e:["Gap between what a child can do alone and with help.","जो बच्चा अकेले और सहायता से कर सकता है, उनके बीच का अंतर।"]},
+{q:["RTE Act 2009 covers children aged:","RTE अधिनियम 2009 किस आयु वर्ग पर लागू है?"],o:["3–10","6–14","5–12","6–18"],a:1,e:["Free & compulsory education for ages 6–14.","6–14 वर्ष के बच्चों के लिए निःशुल्क व अनिवार्य शिक्षा।"]},
+{q:["Inclusive education means:","समावेशी शिक्षा का अर्थ है:"],o:[["Separate schools for disabled","दिव्यांगों के लिए अलग विद्यालय"],["All children learn together","सभी बच्चे साथ सीखें"],["Only gifted students","केवल प्रतिभाशाली छात्र"],["Home schooling only","केवल गृह शिक्षा"]],a:1,e:["Every child learns in the same classroom with support.","हर बच्चा सहायता सहित एक ही कक्षा में सीखता है।"]}]},
+{id:"tch",i:"🍎",n:["Teaching","शिक्षक भर्ती"],d:["UPTET · TGT · PGT · B.Ed topics","UPTET · TGT · PGT · B.Ed विषय"],
+notes:[[["NEP 2020","राष्ट्रीय शिक्षा नीति 2020"],[["School structure: 5+3+3+4","विद्यालय संरचना: 5+3+3+4"],["Mother tongue as medium till at least Grade 5","कम से कम कक्षा 5 तक मातृभाषा माध्यम"]]],
+[["Pedagogy","शिक्षण विधि"],[["Revised Bloom: Remember → Create","संशोधित ब्लूम: याद करना → सृजन"],["Formative = during learning; Summative = at end","रचनात्मक = सीखते समय; योगात्मक = अंत में"]]]],
+qs:[{q:["NEP 2020 school structure:","NEP 2020 की विद्यालय संरचना:"],o:["10+2","5+3+3+4","6+3+3","8+4"],a:1,e:["Foundational 5, Preparatory 3, Middle 3, Secondary 4.","आधारभूत 5, प्रारंभिक 3, मध्य 3, माध्यमिक 4।"]},
+{q:["Highest level in revised Bloom’s taxonomy:","संशोधित ब्लूम वर्गीकरण का सर्वोच्च स्तर:"],o:[["Create","सृजन करना"],["Apply","लागू करना"],["Analyse","विश्लेषण"],["Remember","याद करना"]],a:0,e:["Create sits at the top.","‘सृजन’ सबसे ऊपर है।"]},
+{q:["Formative assessment is done:","रचनात्मक मूल्यांकन कब होता है?"],o:[["At year end","वर्ष के अंत में"],["During learning","सीखने के दौरान"],["Before admission","प्रवेश से पहले"],["Only in exams","केवल परीक्षा में"]],a:1,e:["It gives ongoing feedback.","यह निरंतर फीडबैक देता है।"]},
+{q:["Kohlberg’s theory is about:","कोहलबर्ग का सिद्धांत किससे संबंधित है?"],o:[["Moral development","नैतिक विकास"],["Language","भाषा"],["Intelligence","बुद्धि"],["Personality","व्यक्तित्व"]],a:0,e:["Three levels, six stages of moral reasoning.","नैतिक चिंतन के तीन स्तर, छह अवस्थाएँ।"]}]}
+];
+let L=0,tab=0,ex=E[0],Q=null,tm=null;
+const T=p=>Array.isArray(p)?p[L]:p,u=k=>UI[k][L],$=i=>document.getElementById(i);
+function setL(l){L=l==="hi"?1:0;document.documentElement.lang=l;render()}
+function setTab(t){tab=t;Q=null;clearInterval(tm);render()}
+function pick(id){ex=E.find(e=>e.id===id);Q=null;clearInterval(tm);render()}
+function render(){
+$("sub").textContent=u("sub");$("foot").textContent=u("foot");
+$("le").className=L?"":"on";$("lh").className=L?"on":"";
+$("t0").textContent=u("mock");$("t1").textContent=u("study");
+$("t0").className="tab"+(tab?"":" on");$("t1").className="tab"+(tab?" on":"");
+$("chips").innerHTML=E.map(e=>`<button class="chip${e===ex?" on":""}" onclick="pick('${e.id}')">${e.i} ${T(e.n)}</button>`).join("");
+$("main").innerHTML=tab?study():Q?(Q.done?result():quiz()):home();
+}
+function home(){const n=ex.qs.length;return`<div class="card"><h3>${ex.i} ${T(ex.n)} – ${u("mock")}</h3><p>${T(ex.d)}</p><p class="ex">${n} ${u("qs")} · ${Math.ceil(n*1.5)} ${u("min")} · ${u("neg")}</p><button class="btn" onclick="begin()">${u("start")}</button></div><div class="card"><p>${u("dm")}</p></div>`}
+function study(){return ex.notes.map(([t,b])=>`<details class="card" open><summary>${T(t)}</summary><ul>${b.map(x=>`<li>${T(x)}</li>`).join("")}</ul></details>`).join("")}
+function begin(){Q={i:0,a:ex.qs.map(()=>-1),end:Date.now()+ex.qs.length*90000,done:false};clearInterval(tm);tm=setInterval(tick,1000);render()}
+function tick(){const r=Q.end-Date.now();if(r<=0){finish();return}const s=$("tm");if(s)s.textContent=fmt(r)}
+const fmt=r=>{const s=Math.ceil(r/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function quiz(){const q=ex.qs[Q.i],last=Q.i===ex.qs.length-1;
+return`<div class="bar"><span>${Q.i+1}/${ex.qs.length}</span><span>${u("time")}: <span class="timer" id="tm">${fmt(Q.end-Date.now())}</span></span></div><div class="card"><h3>${T(q.q)}</h3>${q.o.map((o,k)=>`<button class="opt${Q.a[Q.i]===k?" sel":""}" onclick="Q.a[Q.i]=${k};render()">${"ABCD"[k]}. ${T(o)}</button>`).join("")}<div class="row">${Q.i?`<button class="btn g" onclick="Q.i--;render()">${u("prev")}</button>`:""}${last?`<button class="btn" onclick="finish()">${u("submit")}</button>`:`<button class="btn" onclick="Q.i++;render()">${u("next")}</button>`}</div></div>`}
+function finish(){clearInterval(tm);Q.done=true;render()}
+function result(){let c=0,w=0,s=0;ex.qs.forEach((q,i)=>{if(Q.a[i]<0)s++;else if(Q.a[i]===q.a)c++;else w++});
+const sc=(c*2-w*.5).toFixed(1).replace(/\.0$/,"");
+return`<div class="card"><p>${u("score")}</p><p class="score">${sc} / ${ex.qs.length*2}</p><p class="ex">✅ ${u("right")}: ${c} · ❌ ${u("wrong")}: ${w} · ⏭ ${u("skip")}: ${s}</p><div class="row"><button class="btn" onclick="begin()">${u("retry")}</button><button class="btn g" onclick="Q=null;render()">${u("back")}</button></div></div><h3>${u("review")}</h3>`+
+ex.qs.map((q,i)=>`<div class="card"><h3>${i+1}. ${T(q.q)}</h3>${q.o.map((o,k)=>`<div class="opt ${k===q.a?"ok":Q.a[i]===k?"bad":""}">${"ABCD"[k]}. ${T(o)}</div>`).join("")}<p class="ex">💡 ${T(q.e)}</p></div>`).join("")}
+render();
+</script></body></html>
